@@ -4,8 +4,6 @@
 
 ### Clarity Before Creation.
 
-[🌐 **OPEN SCOPESEED LIVE**](https://scopeseed.onrender.com/)
-
 **AI-Powered Project Briefing and Requirement Clarification**
 
 *Turn unclear project requests into structured briefs, actionable deliverables, and focused questions.*
