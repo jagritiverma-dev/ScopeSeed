@@ -1,0 +1,7 @@
+
+DATABASE_URL=postgresql://scopeseed_ghik_user:HMYPS5K0MjCzQhYZNGTSXk9yPKF1MeLo@dpg-dci0prl9el5s73elv9n0-a.singapore-postgres.render.com/scopeseed_ghik
+ANALYSIS_PROVIDER=experientiallabs
+EXPERIENTIAL_LABS_API_KEY=xpl_48f6686fc456f1d9d830698fb19c25fde7bdf669
+EXPERIENTIAL_LABS_BASE_URL=https://api.experientiallabs.ai/v1
+EXPERIENTIAL_LABS_MODEL=gpt-6-luna
+EXPERIENTIAL_LABS_REQUEST_TIMEOUT_MS=60000
