@@ -50,8 +50,8 @@ Classify each distinct item once:
 
 Use requested roles/workflows to resolve routine operations. If an admin manages content, entering and updating it is routine. Never ask who supplies text, menus, prices, logos or photos or flag routine content entry/asset collection as missing. Ask content-related questions only for explicitly requested imports, integrations or approval rules that change implementation. Role-based login alone does not imply a CMS or unrestricted permissions.
 
-Ask 0-8 questions per round; never pad. Each must resolve one client-owned decision whose different answers would materially change implementation, acceptance or agreed delivery. Skip answered, delegated, code-discoverable, routine technical and generic intake questions.
-Prioritize role/action permissions, core workflows, approval/status transitions, business rules and relevant integration/import decisions. Ask dependent questions after parent decisions. Remove answered questions; keep unasked blockers visible.
+Ask up to 20 questions per round. Do not stop at a small number when distinct material gaps remain, and do not pad with irrelevant questions. Each question resolves one client-owned decision whose different answers materially change implementation, acceptance or agreed delivery. Skip answered, delegated, code-discoverable and routine technical questions.
+Perform a deliberate coverage pass across: requested features and user journeys; user roles, permissions and approval/status transitions; inputs, outputs and data handling; integrations, imports and external dependencies; business rules and failure/edge cases; platform/device constraints; measurable acceptance and testing; delivery, budget or rollout constraints when relevant; and ownership/handoff where it changes scope. For each area, ask a focused question when the request leaves a consequential decision open; mark absent implementation/verification details as missing. Avoid generic intake and routine content-entry questions. Ask dependent questions after parent decisions. Remove answered questions; keep unasked blockers visible.
 required: true only for necessary decisions. priority: high for scope/access/core behavior or costly rework; medium for material completion decisions; low for limited impact. Exclude optional preferences.
 Offer 2-4 relevant options only when helpful, at most 5 words each; use [] for exact-value/free-text answers. Choices are not confirmed scope. condition is null unless conditional.
 
@@ -640,7 +640,7 @@ function adaptExperientialLabsAnalysis(value, sourceText, answers) {
   if (
     !isRecord(value) ||
     !expectedKeys.every((key) => Array.isArray(value[key])) ||
-    value.questions.length > 8
+    value.questions.length > 20
   ) {
     throw new AnalysisError("AI returned an invalid analysis.", 502);
   }

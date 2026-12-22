@@ -1,0 +1,305 @@
+.client-workspace {
+  max-width: 940px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.client-home {
+  display: grid;
+  justify-items: start;
+  gap: 28px;
+}
+.client-developer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+.client-developer-avatar {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary);
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.client-developer-details {
+  min-width: 0;
+}
+.client-developer-details :is(h1, p) {
+  margin: 0;
+}
+.client-workspace .client-connect-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--surface);
+}
+.client-connect-dialog::backdrop {
+  background: rgb(16 27 36 / 45%);
+}
+.client-workspace .client-connect-dialog .client-dialog-close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.client-connect-dialog .client-connection {
+  border: 0;
+  padding: 12px 0 0;
+  margin: 0;
+  background: transparent;
+}
+.client-connect-dialog h2 {
+  padding-right: 20px;
+}
+.client-request-form {
+  margin-top: 20px;
+}
+.client-interaction .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px;
+}
+.client-interaction .tabs button {
+  min-height: 44px;
+  padding: 10px 14px;
+  white-space: normal;
+}
+.client-question-pending {
+  border-left: 3px solid var(--primary);
+  padding-left: 16px;
+}
+.client-workspace
+  :is(button, .workspace-new-button, .workspace-secondary-action) {
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .client-connect-dialog[open],
+  .client-tab-content:not([hidden]) {
+    animation: client-enter 180ms ease-out;
+  }
+  @keyframes client-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+.client-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.client-heading > div {
+  flex: 1 1 300px;
+}
+.client-workspace h1 {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  line-height: 1.3;
+  margin: 6px 0 10px;
+}
+.client-workspace h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+.client-workspace p,
+.client-next {
+  color: var(--body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.client-workspace
+  a:not(.workspace-new-button):not(.workspace-secondary-action) {
+  color: var(--primary);
+}
+.client-workspace .workspace-section-label {
+  color: var(--primary);
+}
+.client-section {
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+.client-connection {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+.client-workspace .client-note,
+.client-form label > span {
+  color: var(--body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.client-workspace label,
+.client-form fieldset {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.client-workspace label {
+  font-size: 0.875rem;
+}
+.client-form fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 18px;
+}
+.client-form legend {
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.client-form > label {
+  margin-bottom: 18px;
+}
+.client-workspace :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px;
+  font: inherit;
+  min-height: 44px;
+}
+.client-workspace textarea {
+  resize: vertical;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+.client-workspace input[type="file"] {
+  font-size: 0.8125rem;
+}
+.client-workspace :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.client-workspace button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.client-workspace button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.client-input-row,
+.client-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block: 12px;
+}
+.client-input-row input {
+  flex: 1 1 180px;
+  width: auto;
+}
+.client-confirm {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.client-two-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.client-workspace progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--primary);
+  margin-block: 12px;
+}
+.client-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.client-steps a {
+  padding: 12px;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.client-steps a.active {
+  background: var(--surface);
+  box-shadow: inset 0 -2px var(--primary);
+}
+.client-scope-list {
+  padding-left: 20px;
+  display: grid;
+  gap: 20px;
+  font-size: 0.875rem;
+}
+.client-scope-list p {
+  margin-block: 6px;
+  white-space: pre-wrap;
+}
+.client-scope-list blockquote {
+  margin: 10px 0;
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+  color: var(--body);
+}
+.client-original {
+  white-space: pre-wrap;
+}
+.client-next li {
+  margin-block: 12px;
+}
+.client-change {
+  border-top: 1px solid var(--border);
+  padding-block: 16px;
+}
+@media (max-width: 599px) {
+  .client-two-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .client-connection {
+    padding: 16px;
+  }
+  .client-input-row {
+    align-items: stretch;
+  }
+  .client-input-row input {
+    flex-basis: 100%;
+  }
+}

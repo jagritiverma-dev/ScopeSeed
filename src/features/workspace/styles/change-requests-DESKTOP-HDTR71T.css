@@ -1,0 +1,86 @@
+.change-requests-page {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.change-requests-heading h1 {
+  margin-top: 7px;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.35rem, 4.8vw, 4.35rem);
+  line-height: 1;
+}
+.change-requests-heading p {
+  margin-top: 10px;
+}
+.change-request-form,
+.change-request-list article {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 16px;
+}
+.change-request-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.change-request-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.change-request-form label span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.change-request-form input,
+.change-request-form textarea,
+.change-request-list select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 10px;
+  resize: vertical;
+}
+.change-request-form button {
+  min-height: 48px;
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 800;
+}
+.change-request-form [role="alert"],
+.role-restriction {
+  color: var(--missing-fg);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.change-request-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.change-request-list h2 {
+  font-family: var(--font-editorial);
+  font-size: 1.4rem;
+}
+.change-request-list article {
+  display: grid;
+  gap: 6px;
+}
+.change-request-list article span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.change-request-list article label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}

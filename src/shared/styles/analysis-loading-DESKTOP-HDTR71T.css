@@ -1,0 +1,23 @@
+.analysis-loading-view {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+}
+.analysis-loading-view video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.analysis-loading-view p {
+  position: absolute;
+  inset: auto 16px 16px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: rgb(7 27 41 / 78%);
+  color: #FCFAF5;
+  font-weight: 700;
+  text-align: center;
+}

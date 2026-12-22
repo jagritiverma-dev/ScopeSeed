@@ -143,6 +143,48 @@ const missingChecks = [
     question: "Who will provide the copy, images, and other project content?",
     pattern: /\b(?:content|copy|images?|photos?|assets?|provide)\b/iu,
   },
+  {
+    id: "scope",
+    title: "Scope boundaries",
+    question: "Which features or workflows are explicitly in scope, and what should be excluded?",
+    pattern: /\b(?:in scope|out of scope|exclude|excluded|not included|phase|feature list|workflow)\b/iu,
+  },
+  {
+    id: "roles",
+    title: "Roles and permissions",
+    question: "Which user roles are needed, and what may each role view or change?",
+    pattern: /\b(?:roles?|permissions?|access|administrator|admin|staff|manager|owner)\b/iu,
+  },
+  {
+    id: "data",
+    title: "Data handling",
+    question: "What information must be collected, stored, exported, or deleted?",
+    pattern: /\b(?:data|records?|database|store|save|export|delete|retention|privacy)\b/iu,
+  },
+  {
+    id: "integrations",
+    title: "External integrations",
+    question: "Does the solution need to connect to any existing services or systems?",
+    pattern: /\b(?:integrat(?:e|ion)|api|third.party|existing system|payment|email service|crm)\b/iu,
+  },
+  {
+    id: "errors",
+    title: "Failure behavior",
+    question: "How should the main workflow behave when input is invalid or a service is unavailable?",
+    pattern: /\b(?:error|failure|offline|retry|invalid input|unavailable|fallback|exception)\b/iu,
+  },
+  {
+    id: "testing",
+    title: "Testing approach",
+    question: "Which scenarios and devices must be covered before acceptance?",
+    pattern: /\b(?:test(?:ing)?|qa|acceptance|verified|devices?|browsers?)\b/iu,
+  },
+  {
+    id: "handoff",
+    title: "Launch and handoff",
+    question: "Who will deploy, maintain, and receive documentation for the finished work?",
+    pattern: /\b(?:deploy|deployment|hosting|maintain|maintenance|handoff|documentation|training)\b/iu,
+  },
 ];
 
 export function analyzeRequestRulesOnly(

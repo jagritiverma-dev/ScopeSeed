@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101B24" />
+    <meta name="application-name" content="ScopeSeed" />
+    <meta name="apple-mobile-web-app-title" content="ScopeSeed" />
+    <meta
+      name="description"
+      content="ScopeSeed transforms unclear client requests into structured requirements, editable project briefs, deliverables and prioritized clarification questions."
+    />
+    <meta property="og:title" content="ScopeSeed — Clarity Before Creation" />
+    <meta
+      property="og:description"
+      content="Every great project starts with clarity."
+    />
+    <title>ScopeSeed — Clarity Before Creation</title>
+    <script>
+      (() => {
+        let t = "dark";
+        try {
+          t = sessionStorage.getItem("briefready-appearance") || t;
+        } catch {}
+        if (!["light", "dark", "system"].includes(t)) t = "dark";
+        document.documentElement.dataset.theme =
+          t === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light"
+            : t;
+      })();
+    </script>
+    <link rel="icon" href="/brand/icon-32-v3.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/brand/icon-16-v3.png" type="image/png" sizes="16x16" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/brand/icon-180-v3.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+﻿from pathlib import Path
+p=Path('docs/pdf-build/build_documentation.py')
+s=p.read_text(encoding='utf-8-sig')
+s=s.replace("OUT=ROOT/'docs/ScopeSeed-Complete-Project-Documentation.pdf'","OUT=ROOT/'docs/ScopeSeed-Detailed-Branded-Documentation.pdf'")
+s=s.replace("ASSETS=ROOT/'docs/hackathon-assets'", "ASSETS=ROOT/'docs/branded-assets'")
+s=s.replace('GREEN=(22,66,48);INK=(34,44,39);GOLD=(183,129,36)', 'GREEN=(119,232,197);INK=(184,210,207);GOLD=(119,232,197)\nBG=(7,27,41);SURFACE=(23,47,57);BORDER=(54,84,93);WHITE=(247,250,252);MUTED=(145,176,177)')
+start=s.index(' def header(self):');end=s.index(' def p(self,t):')
+s=s[:start]+''' def header(self):
+  self.set_fill_color(*BG);self.rect(0,0,210,297,'F')
+  self.image(str(BRAND_ASSETS/'symbol-v3.png'),x=15,y=10,w=6)
+  self.set_xy(24,11);self.set_font('Doc','B',10);self.set_text_color(*WHITE);self.cell(45,6,'ScopeSeed.')
+  self.set_xy(81,11);self.set_font('Doc','',7);self.set_text_color(*MUTED);self.cell(114,6,'NATIONAL HACKATHON / PROJECT DOCUMENTATION',align='R')
+  self.set_draw_color(*BORDER);self.line(15,22,195,22);self.set_y(31)
+ def footer(self):
+  self.set_draw_color(*BORDER);self.line(15,279,195,279);self.set_y(281);self.set_font('Doc','',8);self.set_text_color(*MUTED)
+  self.cell(145,6,getattr(self,'current_label','Project overview'))
+  self.cell(0,6,f'{self.page_no():02d} / {{nb}}',align='R')
+ def section(self,n,t):
+  self.add_page();self.current_label=t;self.start_section(t,level=0)
+  self.set_font('Doc','B',8.5);self.set_text_color(*GREEN);self.cell(0,7,f'{n:02d} / PROJECT DOCUMENTATION',new_x='LMARGIN',new_y='NEXT')
+  self.set_font('Editorial','',24);self.set_text_color(*WHITE);self.multi_cell(0,11,t,new_x='LMARGIN',new_y='NEXT');self.ln(5)
+'''+s[end:]
+s=s.replace("self.set_font('Doc','B',12);self.set_text_color(*GREEN)","self.set_font('Doc','B',11.5);self.set_text_color(*GREEN)")
+s=s.replace('self.set_fill_color(239,245,239)','self.set_fill_color(*SURFACE)').replace('self.set_text_color(91,105,98)','self.set_text_color(*MUTED)').replace('self.set_draw_color(169,192,176)','self.set_draw_color(*BORDER)')
+s=s.replace("self.rect(x,y,w,h,'DF')","self.rect(x,y,w,h,'DF',round_corners=True,corner_radius=2)")
+s=s.replace("pdf.set_title('ScopeSeed - Complete Project Documentation')","pdf.add_font('Editorial','',str(f/'georgia.ttf'));pdf.add_font('Editorial','I',str(f/'georgiai.ttf'));pdf.alias_nb_pages();pdf.set_title('ScopeSeed - Detailed Project Documentation')")
+start=s.index('pdf.add_page();pdf.set_fill_color');end=s.index('pdf.section(1,')
+s=s[:start]+'''pdf.add_page();pdf.current_label='Project overview'
+pdf.set_xy(18,31);pdf.set_font('Doc','B',8.5);pdf.set_text_color(*GREEN);pdf.cell(0,6,'CLIENT INTAKE & PROJECT SCOPING',new_x='LMARGIN',new_y='NEXT')
+pdf.set_xy(18,41);pdf.set_font('Editorial','',36);pdf.set_text_color(*WHITE);pdf.cell(0,19,'Clarity before',new_x='LMARGIN',new_y='NEXT')
+pdf.set_font('Editorial','I',39);pdf.set_text_color(*GREEN);pdf.cell(0,20,'creation.',new_x='LMARGIN',new_y='NEXT')
+pdf.set_y(86);pdf.set_font('Editorial','',20);pdf.set_text_color(*WHITE);pdf.cell(0,10,'Complete project documentation',new_x='LMARGIN',new_y='NEXT')
+pdf.p('Product, workflows, architecture, API reference, setup and roadmap. Built by Team CodeEncoders.')
+pdf.image(str(ASSETS/'home-dark.png'),x=18,y=118,w=174)
+pdf.set_y(244);pdf.caption('Actual local website capture. The homepage example is predefined sample data, not a new live AI analysis.')
+pdf.set_font('Doc','B',9);pdf.set_text_color(*GREEN);pdf.cell(0,7,'WEBSITE BRANDING / SOURCE-REVIEWED CONTENT / DECEMBER 2026')
+'''+s[end:]
+s=s.replace("pdf.image(str(ASSETS/'scopeseed-collaboration.png'),w=174)","pdf.image(str(ASSETS/'home-dark.png'),w=174)")
+s=s.replace('Concept illustration of shared understanding. It is not a screenshot or evidence of real-time collaboration. The artwork does not establish image-upload analysis as a feature.','Local website screenshot showing the core scoping concept. The visible findings belong to a predefined example.')
+s=s.replace("pdf.set_draw_color(*GOLD)","pdf.set_draw_color(*GREEN)")
+s=s.replace('Official website branding from public/brand/official-logo-v3.png and symbol-v3.png appears on the cover and page headers. Two AI-generated concept illustrations are also embedded. Workflow and architecture graphics are native PDF diagrams, not screenshots. No awards, adoption statistics, guaranteed accuracy, or measured productivity gains are claimed. This document is based on source review in December 2026.','The theme follows the supplied ScopeSeed.pdf: navy canvas, mint accents, serif headings and dark panels. Website logo assets are reused unchanged. Images are actual local website captures; workspace images use isolated sample previews. Diagrams are explanatory. No measured productivity gains are claimed.')
+s=s.replace("('Verification and next steps','Sections 15–17 cover tests, troubleshooting, implementation limits, the roadmap, and a judge-friendly demo.')","('Verification and next steps','Sections 15–17 cover tests, troubleshooting, limits, roadmap, and demo. Sections 18–24 add the visual guide, detailed workflows, data diagrams, integration examples, and operator runbook.')")
+# Preserve the original content and append extended documentation before exporting.
+export=s.index('pdf.output(str(OUT))')
+Path('docs/pdf-build/theme_base.py').write_text(s[:export],encoding='utf-8')
+Path('docs/pdf-build/theme_export.py').write_text(s[export:].replace("'verification.json'","'branded-verification.json'").replace("f'docs/pdf-build/page-{i+1:02d}.png'","f'docs/pdf-build/branded-page-{i+1:02d}.png'"),encoding='utf-8')
+print('Prepared dark reference theme and current documentation content.')

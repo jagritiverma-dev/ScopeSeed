@@ -12,10 +12,7 @@ const configuredPythonIsAbsolute =
     ? win32.isAbsolute(configuredPython)
     : isAbsolute(configuredPython));
 const pythonExecutable = resolvePythonExecutable(root);
-if (
-  configuredPythonIsAbsolute &&
-  !existsSync(configuredPython)
-) {
+if (configuredPythonIsAbsolute && !existsSync(configuredPython)) {
   console.warn(
     `PYTHON_EXECUTABLE does not exist: ${configuredPython}. Falling back to ${pythonExecutable}.`,
   );
@@ -23,7 +20,15 @@ if (
 const children = [
   spawn(
     pythonExecutable,
-    ["-m", "uvicorn", "server.source_api:app", "--host", "127.0.0.1", "--port", "8000"],
+    [
+      "-m",
+      "uvicorn",
+      "server.source_api:app",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+    ],
     { cwd: root, stdio: "inherit", env: { ...process.env } },
   ),
   spawn(process.execPath, ["--env-file-if-exists=.env", "server/index.mjs"], {
@@ -54,13 +59,20 @@ function stop(exitCode) {
   }
 }
 
-for (const child of children) {
+const processNames = ["Python source API", "ScopeSeed API", "Vite frontend"];
+
+for (const [index, child] of children.entries()) {
+  const name = processNames[index];
   child.on("error", (error) => {
-    console.error("Could not start the development process.", error);
+    console.error(`Could not start ${name}.`, error);
     stop(1);
   });
-  child.on("exit", (code) => {
-    if (!stopping) stop(code ?? 1);
+  child.on("exit", (code, signal) => {
+    if (stopping) return;
+    console.error(
+      `${name} exited unexpectedly (${signal ? `signal ${signal}` : `exit code ${code}`}). Stopping development services.`,
+    );
+    stop(code || 1);
   });
 }
 

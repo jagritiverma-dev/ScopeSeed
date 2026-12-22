@@ -1,0 +1,566 @@
+.onboarding-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 82% 12%, var(--hero-glow), transparent 24rem),
+    var(--bg);
+}
+.onboarding-header {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+.onboarding-header-inner {
+  width: min(1380px, calc(100% - 64px));
+  min-height: 76px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.onboarding-header-actions,
+.back-link,
+.onboarding-appearance {
+  display: flex;
+  align-items: center;
+}
+.onboarding-header-actions {
+  gap: 16px;
+}
+.back-link {
+  gap: 8px;
+  min-height: 44px;
+  color: var(--body);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.back-link:hover {
+  color: var(--text);
+}
+.onboarding-appearance select {
+  min-width: 112px;
+  height: 44px;
+  padding: 0 34px 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.onboarding-main {
+  min-height: calc(100vh - 77px);
+  display: grid;
+  align-items: center;
+  padding: 38px 32px 48px;
+}
+.onboarding-shell {
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+.personalization-panel {
+  min-width: 0;
+}
+.welcome-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.personalization-panel h1 {
+  max-width: 700px;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.personalization-panel h1 em {
+  color: var(--primary);
+}
+.welcome-description {
+  max-width: 610px;
+  margin-top: 18px;
+  font-size: 1.02rem;
+}
+.personalization-form {
+  max-width: 720px;
+  margin-top: 28px;
+}
+.role-fieldset,
+.appearance-fieldset {
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.role-fieldset legend,
+.appearance-fieldset legend {
+  width: 100%;
+  margin-bottom: 12px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.role-fieldset legend small {
+  float: right;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.role-option {
+  position: relative;
+  min-height: 104px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 22px;
+  align-items: start;
+  gap: 10px;
+  padding: 15px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+.role-option:hover {
+  transform: translateY(-1px);
+  border-color: var(--role-accent);
+}
+.role-option.selected {
+  border: 2px solid var(--role-accent);
+  padding: 14px 11px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--role-accent) 10%, var(--surface)),
+    var(--surface) 75%
+  );
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--role-accent) 10%, transparent);
+}
+.role-option input,
+.appearance-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.role-option:has(input:focus-visible),
+.appearance-option:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.role-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--role-accent-strong);
+  background: color-mix(in srgb, var(--role-accent) 14%, var(--secondary));
+}
+:root[data-theme="dark"] .role-icon {
+  color: var(--role-accent);
+}
+.role-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.role-copy strong {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.role-copy > span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.42;
+}
+.role-check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--on-primary);
+}
+.role-option.selected .role-check {
+  border-color: var(--role-accent);
+  background: var(--role-accent);
+}
+.display-name-field {
+  margin-top: 18px;
+}
+.display-name-field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+.display-name-field label span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.display-name-field p {
+  margin: 3px 0 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.display-name-field input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 14px;
+}
+.appearance-fieldset {
+  margin-top: 16px;
+}
+.appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.appearance-option {
+  position: relative;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.appearance-option.selected {
+  border-color: var(--primary);
+  background: var(--secondary);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.onboarding-primary,
+.onboarding-secondary {
+  min-height: 48px;
+  border-radius: 7px;
+}
+.onboarding-primary {
+  flex: 1;
+  border: 1px solid var(--primary);
+  background: var(--action);
+  color: var(--on-action);
+}
+.onboarding-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.onboarding-secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.handoff-message {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--secondary);
+  color: var(--body);
+  font-size: 0.8rem;
+}
+.workspace-preview {
+  --role-accent: var(--active-fg);
+  --role-accent-strong: #173746;
+  min-width: 0;
+  min-height: 530px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--role-accent) 38%, var(--border));
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--role-accent) 18%, var(--surface)),
+    var(--surface) 48%
+  );
+  box-shadow: var(--shadow);
+  padding: 26px;
+  transition:
+    background 220ms ease,
+    border-color 220ms ease;
+}
+.preview-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.appearance-dot {
+  min-width: 58px;
+  min-height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+.preview-greeting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+}
+.preview-role-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--role-accent-strong);
+  color: #FCFAF5;
+}
+.preview-greeting div {
+  min-width: 0;
+}
+.preview-greeting div > span {
+  color: var(--role-accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.preview-greeting h2 {
+  margin-top: 4px;
+  max-width: 360px;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+.preview-guidance {
+  margin-top: 18px;
+  max-width: 460px;
+  font-size: 0.9rem;
+  line-height: 1.58;
+}
+.preview-priorities {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.preview-priorities h3,
+.preview-shortcuts h3 {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.preview-priorities ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.preview-priorities li {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  padding: 8px;
+  color: var(--body);
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+.preview-priorities li svg {
+  flex: 0 0 auto;
+  color: var(--role-accent);
+}
+.preview-shortcuts {
+  margin-top: 22px;
+}
+.preview-shortcuts button {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: default;
+  opacity: 0.82;
+}
+@media (max-width: 1023px) {
+  .onboarding-shell {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+  }
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+  .role-option {
+    min-height: 84px;
+  }
+  .workspace-preview {
+    min-height: 560px;
+  }
+}
+@media (max-width: 767px) {
+  .onboarding-header-inner {
+    width: calc(100% - 32px);
+    min-height: 68px;
+  }
+  .onboarding-header-actions {
+    gap: 8px;
+  }
+  .back-link span {
+    display: none;
+  }
+  .back-link {
+    width: 44px;
+    justify-content: center;
+  }
+  .onboarding-appearance select {
+    min-width: 96px;
+  }
+  .onboarding-main {
+    display: block;
+    min-height: calc(100vh - 69px);
+    padding: 28px 16px 40px;
+  }
+  .onboarding-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .personalization-panel,
+  .personalization-form,
+  .workspace-preview {
+    width: 100%;
+  }
+  .personalization-panel h1 {
+    font-size: clamp(2.45rem, 12vw, 4rem);
+  }
+  .welcome-description {
+    font-size: 0.96rem;
+  }
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+  .role-option {
+    min-height: 88px;
+  }
+  .workspace-preview {
+    min-height: 0;
+    padding: 20px;
+  }
+  .preview-greeting h2 {
+    font-size: 1.55rem;
+  }
+  .preview-priorities ul {
+    grid-template-columns: 1fr;
+  }
+  .onboarding-actions {
+    align-items: stretch;
+  }
+  .onboarding-primary {
+    min-width: 0;
+  }
+}
+@media (max-width: 389px) {
+  .onboarding-header-inner {
+    width: calc(100% - 24px);
+    gap: 8px;
+  }
+  .onboarding-header-inner .brand {
+    gap: 7px;
+    font-size: 1.05rem;
+  }
+  .onboarding-header-inner .brand svg {
+    width: 25px;
+    height: 29px;
+  }
+  .onboarding-header-actions {
+    gap: 4px;
+  }
+  .onboarding-appearance select {
+    width: 88px;
+    min-width: 88px;
+  }
+  .onboarding-main {
+    padding-inline: 12px;
+  }
+  .role-fieldset legend small {
+    display: none;
+  }
+  .role-option {
+    grid-template-columns: 38px minmax(0, 1fr) 22px;
+  }
+  .role-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .appearance-option {
+    gap: 5px;
+  }
+  .onboarding-actions {
+    flex-direction: column;
+  }
+  .onboarding-primary,
+  .onboarding-secondary {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-page *,
+  .onboarding-page *::before,
+  .onboarding-page *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .role-option:hover,
+  .onboarding-primary:hover {
+    transform: none;
+  }
+}

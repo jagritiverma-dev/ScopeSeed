@@ -1,0 +1,242 @@
+.developer-workspace {
+  max-width: 1200px;
+  margin-inline: auto;
+  min-width: 0;
+}
+.developer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.developer-workspace h1 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  line-height: 1.3;
+}
+.developer-heading h1 {
+  margin: 8px 0;
+  font-family: var(--font-editorial);
+}
+.developer-workspace .workspace-section-label {
+  color: var(--primary);
+}
+.developer-workspace p,
+.developer-workspace li {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.developer-panel p,
+.developer-readiness p {
+  color: var(--body);
+}
+.developer-panel h2,
+.developer-readiness h2 {
+  font-size: 1rem;
+  margin: 0 0 12px;
+}
+.developer-panel h3 {
+  font-size: 0.875rem;
+  margin: 0 0 8px;
+}
+.developer-panel {
+  border-top: 1px solid var(--border);
+  padding-block: 22px;
+}
+.developer-panel a:not(.workspace-new-button),
+.developer-counts a {
+  color: var(--primary);
+}
+.developer-readiness {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: 8px;
+  padding: 18px;
+  background: var(--surface);
+}
+.developer-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-block: 24px;
+}
+.developer-counts dt {
+  font-size: 0.8125rem;
+}
+.developer-counts dd {
+  margin: 10px 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.developer-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.developer-steps a {
+  color: var(--body);
+  padding: 12px 10px;
+  font-size: 0.8125rem;
+  min-height: 44px;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.developer-steps a.active {
+  color: var(--primary);
+  background: var(--surface);
+  box-shadow: inset 0 -2px var(--primary);
+}
+.developer-search {
+  display: grid;
+  gap: 8px;
+  max-width: 380px;
+  font-size: 0.875rem;
+  margin-block: 18px;
+}
+.developer-search input {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px;
+  border-radius: 7px;
+}
+.developer-table-scroll {
+  overflow-x: auto;
+}
+.developer-panel table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.developer-panel :is(th, td) {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.developer-panel thead th {
+  background: var(--surface);
+  font-weight: 600;
+}
+.developer-panel tbody th {
+  width: 42%;
+  font-weight: 400;
+}
+.developer-record {
+  border-top: 1px solid var(--border);
+  padding-block: 16px;
+}
+.developer-record span,
+.developer-note {
+  font-size: 0.8125rem;
+  color: var(--body);
+}
+.developer-count {
+  margin-left: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.developer-panel ul {
+  padding-left: 20px;
+}
+.developer-panel li {
+  margin-block: 16px;
+}
+.developer-client-request {
+  border-top: 1px solid var(--border);
+  padding-block: 18px;
+}
+.developer-client-request-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.developer-client-request-heading h3 {
+  margin: 0;
+}
+.developer-request-prompt {
+  white-space: pre-wrap;
+}
+.developer-request-sent-reply {
+  border-left: 3px solid var(--primary);
+  padding-left: 14px;
+}
+.developer-request-reply {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  margin-top: 16px;
+}
+.developer-request-reply label {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 700px);
+  font-size: 0.875rem;
+}
+.developer-request-reply textarea {
+  width: 100%;
+  min-height: 88px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 10px;
+  font: inherit;
+  resize: vertical;
+}
+.developer-workspace :is(button, a, input, select):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.developer-criteria {
+  margin-block: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.developer-criteria li {
+  margin-block: 10px;
+}
+.developer-criteria h4 {
+  font-size: 0.875rem;
+}
+.workspace-role-developer
+  :is(
+    .analyzer-workflow,
+    .questions-workflow,
+    .requirements-workflow,
+    .brief-workflow,
+    .deliverables-workflow,
+    .review-workflow
+  ) {
+  display: none;
+}
+.workspace-role-developer
+  :is(
+    .requirements-heading,
+    .deliverables-heading,
+    .questions-heading,
+    .brief-heading,
+    .review-heading
+  )
+  h1 {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+}
+@media (max-width: 599px) {
+  .developer-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .developer-panel :is(th, td) {
+    padding: 10px 8px;
+  }
+  .developer-panel table {
+    min-width: 560px;
+  }
+}
