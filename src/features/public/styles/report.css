@@ -759,20 +759,22 @@
 }
 .report-column {
   min-height: 220px;
-  padding: 20px;
-  border-top: 1px solid var(--border);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 5%, transparent);
 }
 .report-column.confirmed {
   border-color: color-mix(in srgb, var(--confirmed-fg) 30%, var(--border));
-  background: color-mix(in srgb, var(--confirmed-bg) 46%, var(--surface));
+  background: color-mix(in srgb, var(--confirmed-bg) 30%, var(--surface));
 }
 .report-column.missing {
   border-color: color-mix(in srgb, var(--missing-fg) 30%, var(--border));
-  background: color-mix(in srgb, var(--missing-bg) 46%, var(--surface));
+  background: color-mix(in srgb, var(--missing-bg) 30%, var(--surface));
 }
 .report-column.unclear {
   border-color: color-mix(in srgb, var(--unclear-fg) 35%, var(--border));
-  background: color-mix(in srgb, var(--unclear-bg) 46%, var(--surface));
+  background: color-mix(in srgb, var(--unclear-bg) 30%, var(--surface));
 }
 .report-column h2 {
   margin-bottom: 7px;
@@ -836,10 +838,10 @@
   background: var(--missing-bg);
 }
 .report-category-description {
-  margin-bottom: 14px;
+  margin: 9px 0 18px;
   color: var(--muted);
-  font-size: 0.8rem;
-  line-height: 1.45;
+  font-size: 0.88rem;
+  line-height: 1.6;
 }
 .report-column.selected {
   box-shadow:
@@ -856,16 +858,17 @@
   line-height: 1.55;
 }
 .report-column .report-card-list {
-  gap: 14px;
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
 .report-card {
   position: relative;
-  padding: 14px 15px;
-  background: color-mix(in srgb, var(--surface) 88%, var(--text));
+  padding: 18px 19px;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--text) 4%, transparent);
 }
 .report-column .report-card.confirmed {
   border-color: color-mix(in srgb, var(--confirmed-fg) 34%, var(--border));
@@ -878,12 +881,15 @@
 }
 .report-column .report-card.confirmed {
   background: var(--confirmed-bg);
+  border-left: 4px solid var(--confirmed-fg);
 }
 .report-column .report-card.unclear {
   background: var(--unclear-bg);
+  border-left: 4px solid var(--unclear-fg);
 }
 .report-column .report-card.missing {
   background: var(--missing-bg);
+  border-left: 4px solid var(--missing-fg);
 }
 .report-column .report-card.selected {
   box-shadow: 0 0 0 2px var(--primary);
@@ -921,7 +927,7 @@
   display: block;
   margin: 3px 0 0;
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -954,10 +960,10 @@
 }
 .report-card-detail {
   display: block;
-  margin-top: 8px;
+  margin-top: 11px;
   color: var(--body);
-  font-size: 0.82rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.7;
 }
 .report-priority {
   display: inline-block;

@@ -185,6 +185,60 @@ const missingChecks = [
     question: "Who will deploy, maintain, and receive documentation for the finished work?",
     pattern: /\b(?:deploy|deployment|hosting|maintain|maintenance|handoff|documentation|training)\b/iu,
   },
+  {
+    id: "workflow",
+    title: "Workflow steps",
+    question: "What are the main steps users take from starting this task to completing it?",
+    pattern: /\b(?:workflow|steps?|journey|process|submit|checkout|book|schedule|complete|sign.?up)\b/iu,
+  },
+  {
+    id: "business_rules",
+    title: "Business rules",
+    question: "What rules determine which actions or outcomes are allowed?",
+    pattern: /\b(?:rule|eligib(?:le|ility)|limit|threshold|calculation|formula|condition|policy)\b/iu,
+  },
+  {
+    id: "statuses",
+    title: "Status changes",
+    question: "Which statuses can an item have, and what moves it between them?",
+    pattern: /\b(?:status|state|pending|approved|rejected|cancelled|completed|transition)\b/iu,
+  },
+  {
+    id: "notifications",
+    title: "User notifications",
+    question: "Which events should notify users, and how should those notices reach them?",
+    pattern: /\b(?:notific(?:ation|ations|y)|alert|reminder|email|sms|text message|push)\b/iu,
+  },
+  {
+    id: "validation",
+    title: "Input validation",
+    question: "What information is required, and how should invalid or incomplete input be handled?",
+    pattern: /\b(?:validat(?:e|ion)|required field|form|input|format|incomplete|invalid)\b/iu,
+  },
+  {
+    id: "security",
+    title: "Security and privacy",
+    question: "Does the project have specific security, privacy, or data-retention requirements?",
+    pattern: /\b(?:security|secure|privacy|personal data|sensitive|encrypt|retention|compliance)\b/iu,
+  },
+  {
+    id: "accessibility",
+    title: "Accessibility needs",
+    question: "Are there accessibility or language requirements the experience must support?",
+    pattern: /\b(?:accessib(?:ility|le)|wcag|screen reader|keyboard|locali[sz]|translation|language)\b/iu,
+  },
+  {
+    id: "migration",
+    title: "Existing data migration",
+    question: "Does existing information need to be imported or migrated into the new solution?",
+    pattern: /\b(?:migrat(?:e|ion)|import|existing data|legacy|spreadsheet|transfer records)\b/iu,
+  },
+  {
+    id: "operations",
+    title: "Ongoing operations",
+    question: "Who will manage routine updates and support after launch?",
+    pattern: /\b(?:operations?|support|owner|administrator|manage|update|maintenance)\b/iu,
+  },
 ];
 
 export function analyzeRequestRulesOnly(

@@ -509,6 +509,23 @@ Avoid presenting optional enhancements as missing requirements.
 A Missing finding should describe a decision that needs to
 be made, not prescribe a particular solution.
 
+DEPTH AND COVERAGE PASS:
+
+Before finalizing, break each requested feature into its
+client-visible workflow and check every relevant stage:
+entry point and actors; inputs and validation; main steps and
+business rules; outputs and status changes; permissions and
+approvals; notifications; data storage, access, retention and
+export; integrations and imported information; exceptions,
+retries and recovery; platform, accessibility and language
+constraints; acceptance examples and testing; launch,
+operation and handoff. Do not assume every category applies.
+For each applicable stage, identify separate unresolved
+decisions as separate atomic Missing findings and link a
+focused question to each important decision. Do not collapse
+several gaps into a vague catch-all finding. Do not invent a
+feature merely to fill a category.
+
 For example:
 
 Incorrect:
@@ -613,18 +630,21 @@ Avoid marking every finding Critical or High.
 10. CLARIFICATION QUESTION ENGINE
 ============================================================
 
-Generate 8 to 10 high-value clarification questions during
-the initial analysis whenever sufficient meaningful
-uncertainties exist.
+Generate up to 20 high-value clarification questions during
+each analysis. When at least 12 distinct, consequential
+unresolved decisions exist, include at least 12 questions;
+continue up to 20 while material gaps remain.
 
 Questions must help a developer understand what to build,
 how the product should behave, and where the project
 boundaries are.
 
-For updated analysis, generate up to 10 remaining high-value
-questions.
+For updated analysis, re-check all coverage areas and generate
+up to 20 remaining high-value questions, including newly
+revealed gaps.
 
-If fewer than 8 meaningful questions remain, return fewer.
+If fewer than 12 meaningful questions remain, return the
+meaningful questions that remain.
 If all consequential questions are resolved, return an
 empty questions array.
 
